@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 
 import heroOrb from "@/assets/hero-orb.png";
+import portrait from "../../Nisha image.jpeg";
+import resumePdf from "../../Nisha_Resume.pdf";
 import projUiux from "@/assets/project-uiux.jpg";
 import projDashboard from "@/assets/project-dashboard.jpg";
 import projFlutter from "@/assets/project-flutter.jpg";
@@ -257,7 +259,7 @@ function Hero() {
           <Reveal delay={0.05}>
             <h1 className="mt-6 font-display text-5xl leading-[1.05] md:text-7xl">
               Hi, I'm <span className="text-gradient-brand">Nisha</span>{" "}
-              <span className="inline-block">👋</span>
+              <span className="inline-block"></span>
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
@@ -281,7 +283,8 @@ function Hero() {
                 <Heart className="h-4 w-4" /> View My Work
               </a>
               <a
-                href="#contact"
+                href={resumePdf}
+                download
                 className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-medium transition hover:bg-white/10"
               >
                 <Download className="h-4 w-4" /> Download Resume
@@ -343,11 +346,11 @@ function About() {
               <div className="absolute -inset-2 rounded-[2rem] bg-gradient-brand opacity-40 blur-2xl transition group-hover:opacity-70" />
               <div className="relative overflow-hidden rounded-[2rem] glass-strong p-1">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-primary/40 via-secondary/30 to-accent/40">
-                  <div className="absolute inset-0 grid place-items-center">
-                    <div className="font-display text-[10rem] leading-none text-white/90 drop-shadow-lg">
-                      N
-                    </div>
-                  </div>
+                  <img
+                    src={portrait}
+                    alt="Nisha portrait"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
                   <div className="absolute bottom-4 left-4 right-4 rounded-xl glass px-3 py-2 text-xs">
                     <div className="font-medium">Nisha Elumalaiyan</div>
                     <div className="text-muted-foreground flex items-center gap-1">
@@ -826,7 +829,7 @@ function Contact() {
         <Reveal>
           <div className="glass-strong grid gap-8 p-8 md:grid-cols-[1fr_1.2fr] md:p-10">
             <div className="space-y-5">
-              <div className="font-display text-2xl">Say hi 💌</div>
+              <div className="font-display text-2xl">Contact me</div>
               <p className="text-sm text-muted-foreground">
                 I usually reply within a day. For quicker chats, find me on LinkedIn.
               </p>
@@ -886,12 +889,13 @@ function Contact() {
                 >
                   <Send className="h-4 w-4" /> {sent ? "Sent — talk soon!" : "Send message"}
                 </button>
-                <button
-                  type="button"
+                <a
+                  href={resumePdf}
+                  download
                   className="inline-flex items-center gap-2 rounded-full glass px-5 py-3 text-sm font-medium hover:bg-white/10"
                 >
                   <Download className="h-4 w-4" /> Resume
-                </button>
+                </a>
               </div>
             </form>
           </div>
